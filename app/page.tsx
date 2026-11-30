@@ -87,11 +87,14 @@ export default async function Home() {
             <a href="#courses" className="hover:text-primary">
               {s.nav.courses}
             </a>
-            <a href="#how" className="hover:text-primary">
-              {s.nav.how}
-            </a>
-            <a href="#faq" className="hover:text-primary">
-              {s.nav.faq}
+            <Link href="/studio" className="hover:text-primary">
+              {s.nav.studio}
+            </Link>
+            <Link href="/studio/orders" className="hover:text-primary">
+              {s.nav.orders}
+            </Link>
+            <a href="#contact" className="hover:text-primary">
+              {s.nav.contact}
             </a>
           </nav>
           <div className="flex shrink-0 items-center gap-2">
@@ -247,6 +250,26 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* AI Skills Studio: the custom development service */}
+        <section className="border-t border-[#ece7dc] bg-[#f4f1ea]">
+          <div className={`${wrap} grid gap-6 py-12 md:grid-cols-[1.2fr_1fr] md:items-center md:gap-14 md:py-20`}>
+            <div>
+              <Eyebrow>{s.studio.eyebrow}</Eyebrow>
+              <h2 className="font-display mt-3 text-[1.9rem] leading-[1.1] tracking-tight sm:text-[2.5rem]">{s.studio.title}</h2>
+              <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-[#464e63]">{s.studio.text}</p>
+            </div>
+            <div className="flex flex-col gap-3 min-[420px]:flex-row md:flex-col md:items-end">
+              <Link href="/studio" className="btn whitespace-nowrap bg-[#141c33] px-6 text-white hover:bg-[#26304d]">
+                {s.studio.cta}
+                <Icon name="arrow" className="h-5 w-5" />
+              </Link>
+              <Link href="/studio/request" className="btn btn-secondary whitespace-nowrap border-[#141c33] bg-white px-6 text-[#141c33]">
+                {s.studio.request}
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* Questions */}
         <section id="faq" className="scroll-mt-16 border-t border-[#ece7dc]">
           <div className={`${wrap} grid gap-6 py-12 md:grid-cols-[0.8fr_1.2fr] md:gap-10 md:py-20`}>
@@ -303,7 +326,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className="bg-[#141c33] text-[#c7cde0]">
+      <footer id="contact" className="scroll-mt-16 bg-[#141c33] text-[#c7cde0]">
         <div className={`${wrap} grid gap-8 py-10 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr] md:gap-10 md:py-14`}>
           <div>
             <Logo name={t.appName} light />
@@ -333,6 +356,16 @@ export default async function Home() {
                 <a href="#faq" className="hover:text-white">
                   {s.nav.faq}
                 </a>
+              </li>
+              <li>
+                <Link href="/studio" className="hover:text-white">
+                  {s.nav.studio}
+                </Link>
+              </li>
+              <li>
+                <Link href="/studio/orders" className="hover:text-white">
+                  {s.nav.orders}
+                </Link>
               </li>
               <li>
                 <Link href="/redeem" className="hover:text-white">

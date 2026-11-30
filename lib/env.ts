@@ -67,6 +67,10 @@ export const env = {
   get inboundSecret() {
     return process.env.INBOUND_SECRET ?? "";
   },
+  /** Public contact email for AI Skills Studio enquiries (optional; WhatsApp is always shown). */
+  get studioEmail() {
+    return (process.env.STUDIO_EMAIL ?? "").trim();
+  },
   get appUrl() {
     return (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
   },

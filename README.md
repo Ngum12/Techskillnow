@@ -420,6 +420,20 @@ Tests run on Node's built-in test runner with a small resolver hook (`tests/reso
 
 ---
 
+## AI Skills Studio
+
+A human-led custom AI skill service at `/studio`, separate from the course marketplace.
+
+- **Customers** send a request at `/studio/request` (no payment). Each request gets a reference (`SK-XXXX-XXXX`) and a private link (`/studio/open?r=…&k=…`); the browser remembers it under **My Orders** (`/studio/orders`). A reference alone never opens a request.
+- **Flow:** submitted → under review → quotation sent → customer approves → 50% deposit → development and testing → preview → 50% balance → final package released.
+- **Admin:** the **Studio** tab at `/admin/studio` records the assessment, sends the quotation, confirms manual Mobile Money payments, updates status, uploads preview and final files, and releases the download. Development statuses need a confirmed deposit; delivery needs full payment and a final package (enforced in the API).
+- **Payments:** online deposits and balances use the existing Fapshi integration (`/api/pay/webhook` also checks studio payments) and are always re-verified with Fapshi on the server.
+- **Files:** stored in the private Supabase Storage bucket `studio`, uploaded with signed URLs and downloaded through `/api/studio/files/[id]` after an access check.
+
+Setup: run `supabase/migrations/20261130000000_skills_studio.sql` (creates the tables and the bucket). Optionally set `STUDIO_EMAIL` to show a contact email. Real team or workspace photos can be added later; the page currently illustrates projects with drawn documents.
+
+---
+
 ## Roadmap
 
 - **Get the Job** series: 3 · Applications (cover letters, online portals, referees), 4 · Interviews, 5 · Scholarships. The components are built and the learner's CV is already shared.

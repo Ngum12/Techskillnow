@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { getDict } from "@/lib/i18n";
 
-export function AdminHeader({ active, email }: { active: "codes" | "stats" | "missions" | "referrals"; email: string }) {
+export function AdminHeader({ active, email }: { active: "codes" | "stats" | "missions" | "referrals" | "studio"; email: string }) {
   const t = getDict();
-  const tab = (key: "codes" | "stats" | "missions" | "referrals", href: string, label: string) => (
+  const tab = (key: "codes" | "stats" | "missions" | "referrals" | "studio", href: string, label: string) => (
     <Link
       href={href}
       aria-current={active === key ? "page" : undefined}
@@ -24,11 +24,12 @@ export function AdminHeader({ active, email }: { active: "codes" | "stats" | "mi
           </button>
         </form>
       </div>
-      <nav className="mx-auto flex max-w-4xl gap-2 px-5">
+      <nav className="mx-auto flex max-w-4xl gap-2 overflow-x-auto px-5">
         {tab("codes", "/admin", t.admin.codesTab)}
         {tab("stats", "/admin/stats", t.admin.statsTab)}
         {tab("missions", "/admin/missions", t.admin.missionsTab)}
         {tab("referrals", "/admin/referrals", t.admin.referralsTab)}
+        {tab("studio", "/admin/studio", "Studio")}
       </nav>
     </header>
   );

@@ -15,6 +15,14 @@
   --color-ok-soft: #e5f3ea;
   --color-err: #a3261b;
   --color-err-soft: #fcebe9;
+  /* AI Skills Studio: warm paper, deep navy ink and one clay accent. */
+  --color-paper: #f5f1e8;
+  --color-paper-deep: #ebe4d6;
+  --color-navy: #141c33;
+  --color-navy-soft: #26304d;
+  --color-clay: #a0461f;
+  --color-clay-soft: #f6e7dd;
+  --color-rule: #ddd5c4;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
